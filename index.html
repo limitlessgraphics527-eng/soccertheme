@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Keepsake</title>
+
+<style>
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #061d4f, #0b4fa8, #35b8ff);
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+  }
+
+  .float {
+    position: fixed;
+    bottom: -30px;
+    font-size: 20px;
+    animation: floatUp 7s linear infinite;
+    opacity: 0.85;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-110vh); opacity: 0; }
+  }
+
+  .container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .password-box,
+  .card {
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255,255,255,0.28);
+    border-radius: 30px;
+    box-shadow: 0 20px 55px rgba(30, 144, 255, 0.38);
+    text-align: center;
+    color: #fff;
+    animation: fadeIn 1s ease forwards;
+    position: relative;
+    z-index: 3;
+  }
+
+  .password-box {
+    padding: 28px;
+    max-width: 360px;
+    width: 100%;
+  }
+
+  .card {
+    max-width: 430px;
+    width: 100%;
+    padding: 26px;
+    display: none;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  h1 {
+    background: linear-gradient(45deg, #dff6ff, #ffffff, #7ec8ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: 28px;
+    margin-bottom: 8px;
+  }
+
+  h2 {
+    color: #ffffff;
+    font-size: 20px;
+    margin: 5px 0 15px;
+    letter-spacing: 1px;
+    text-shadow: 0 0 18px rgba(126, 200, 255, 0.95);
+  }
+
+  p {
+    color: #eaf8ff;
+    font-size: 15px;
+  }
+
+  img {
+    width: 100%;
+    border-radius: 24px;
+    margin: 16px 0;
+    border: 3px solid #7ec8ff;
+    box-shadow: 0 15px 35px rgba(30, 144, 255, 0.45);
+    position: relative;
+    z-index: 4;
+  }
+
+  audio {
+    width: 100%;
+    margin-top: 12px;
+  }
+
+  .brand {
+    margin-top: 22px;
+    font-size: 13px;
+    color: #dff6ff;
+  }
+
+  .brand span {
+    color: #7ec8ff;
+    font-weight: bold;
+  }
+
+  input {
+    padding: 11px;
+    width: 80%;
+    border-radius: 14px;
+    border: 1px solid #7ec8ff;
+    margin-top: 15px;
+    background: rgba(0,0,0,0.25);
+    color: #fff;
+    outline: none;
+  }
+
+  input::placeholder {
+    color: #cceeff;
+  }
+
+  button {
+    margin-top: 15px;
+    padding: 10px 24px;
+    border: none;
+    border-radius: 16px;
+    background: linear-gradient(45deg, #35b8ff, #0b4fa8);
+    color: #fff;
+    font-size: 15px;
+    cursor: pointer;
+    font-weight: bold;
+    box-shadow: 0 8px 20px rgba(30, 144, 255, 0.4);
+    transition: 0.3s ease;
+  }
+
+  button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(30, 144, 255, 0.55);
+  }
+
+  .error {
+    color: #bfefff;
+    font-size: 14px;
+    margin-top: 10px;
+  }
+</style>
+</head>
+
+<body>
+
+<script>
+  const icons = ["💙", "🩵", "✨", "🎉", "🎂", "❄️"];
+
+  function createFloat() {
+    const el = document.createElement("div");
+    el.className = "float";
+    el.innerHTML = icons[Math.floor(Math.random() * icons.length)];
+    el.style.left = Math.random() * 100 + "vw";
+    el.style.fontSize = (14 + Math.random() * 26) + "px";
+    document.body.appendChild(el);
+
+    setTimeout(() => {
+      el.remove();
+    }, 7000);
+  }
+
+  setInterval(createFloat, 600);
+</script>
+
+<div class="container">
+
+  <!-- LOCK SCREEN -->
+  <div class="password-box" id="passwordBox">
+    <h1>💙 Happy Birthday</h1>
+    <p>Enter the password to unlock your private message</p>
+
+    <img src="lock.jpg" alt="Birthday Lock Photo">
+
+    <input type="password" id="passwordInput" placeholder="Enter password">
+    <br>
+    <button onclick="checkPassword()">Unlock</button>
+    <div class="error" id="error"></div>
+  </div>
+
+  <!-- UNLOCKED SCREEN -->
+  <div class="card" id="mainCard">
+    <h1>Happy Birthday</h1>
+    <h2>We Love You 💙</h2>
+
+    <img src="birthday.jpg" alt="Birthday Photo">
+
+    <audio id="voiceNote" controls>
+      <source src="vn.mp3" type="audio/mpeg">
+      Your browser does not support the audio element.
+    </audio>
+
+    <div class="brand">
+      Created by <span>Limitless Graphics by Thea</span>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const correctPassword = "0804";
+
+  function checkPassword() {
+    const input = document.getElementById("passwordInput").value;
+    const error = document.getElementById("error");
+
+    if (input === correctPassword) {
+      document.getElementById("passwordBox").style.display = "none";
+      document.getElementById("mainCard").style.display = "block";
+
+      const audio = document.getElementById("voiceNote");
+      audio.currentTime = 0;
+
+      audio.play().catch(() => {
+        // Some phones may require the user to tap play.
+      });
+
+    } else {
+      error.innerText = "Wrong password — try again 💙";
+    }
+  }
+</script>
+
+</body>
+</html>
